@@ -12,5 +12,6 @@ app.get('/health', (req, res) => {
 });
 
 // Aquí se montará el router de cursos: app.use('/cursos', require('./routes/cursos'));
+app.use('/habilitados', require('./routes/habilitados'));
 
 module.exports = app;

@@ -1,4 +1,10 @@
 module.exports = {
   testEnvironment: 'node',
-  collectCoverageFrom: ['src/**/*.js', '!src/server.js'],
+  collectCoverage: true,
+  collectCoverageFrom: ['src/**/*.js'],
+  coverageThreshold: {
+    global: {
+      lines: 80
+    }
+  }
 };

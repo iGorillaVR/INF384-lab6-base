@@ -12,7 +12,7 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
 
 ## Tasks
 
-- [ ] 1. Preparar infraestructura del proyecto
+- [x] 1. Preparar infraestructura del proyecto
   - Instalar `fast-check` como dependencia de desarrollo ejecutando:
     ```bash
     npm install --save-dev fast-check
@@ -21,8 +21,8 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
   - No agregar `fast-check` como dependencia de producción.
   - _Requirements: 7.1_
 
-- [ ] 2. Configurar cobertura en Jest
-  - [ ] 2.1 Configurar el umbral global de cobertura en `jest.config.js`
+- [x] 2. Configurar cobertura en Jest
+  - [-] 2.1 Configurar el umbral global de cobertura en `jest.config.js`
     - Dentro del objeto de configuración existente, agregar:
       ```js
       collectCoverage: true,
@@ -37,8 +37,8 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
     - Verificar que `npm test -- --coverage` termina con código 0 cuando la cobertura alcanza al menos el 80 % y con código distinto de 0 cuando no alcanza el umbral.
     - _Requirements: 7.1_
 
-- [ ] 3. Implementar la lógica de elegibilidad pura
-  - [ ] 3.1 Crear `src/routes/habilitados.js` con la función `calcularHabilitados`
+- [x] 3. Implementar la lógica de elegibilidad pura
+  - [x] 3.1 Crear `src/routes/habilitados.js` con la función `calcularHabilitados`
     - Crear el archivo `src/routes/habilitados.js`.
     - Declarar la constante `SIZE_LIMIT = 100`.
     - Implementar y exportar la función pura:
@@ -58,7 +58,7 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
     - Criterio: la función devuelve correctamente los 27 cursos para `["1INF25", "1INF27", "1INF49"]` cuando se invoca con el catálogo real.
     - _Requirements: 1.1, 1.2, 1.3, 1.5_
 
-  - [ ] 3.2 Escribir property test: Property 1 — Partition completeness
+  - [x] 3.2 Escribir property test: Property 1 — Partition completeness
     - En `tests/habilitados.test.js`, crear el bloque `describe('PBT – lógica pura')` si todavía no existe.
     - Agregar el comentario:
       ```js
@@ -68,7 +68,7 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
     - Verificar que cada curso del catálogo pertenece exactamente a una de estas categorías: aprobado, habilitado o bloqueado.
     - _Validates: Requirements 1.1, 1.2, 1.3_
 
-  - [ ] 3.3 Escribir property test: Property 2 — Monotonicity
+  - [x] 3.3 Escribir property test: Property 2 — Monotonicity
     - Agregar el comentario:
       ```js
       // Feature: habilitados, Property 2: Monotonicity
@@ -77,7 +77,7 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
     - Verificar que todo curso en `habilitados(A)` cuyo ID no esté en `B` también pertenece a `habilitados(B)`.
     - _Validates: Requirements 1.1, 1.2_
 
-  - [ ] 3.4 Escribir property test: Property 3 — Self-exclusion
+  - [x] 3.4 Escribir property test: Property 3 — Self-exclusion
     - Agregar el comentario:
       ```js
       // Feature: habilitados, Property 3: Self-exclusion
@@ -85,7 +85,7 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
     - Para cualquier subconjunto `A` de IDs del catálogo, verificar que ningún curso devuelto tenga su ID dentro de `A`.
     - _Validates: Requirement 1.2_
 
-  - [ ] 3.5 Escribir property test: Property 4 — Prerequisites satisfaction
+  - [x] 3.5 Escribir property test: Property 4 — Prerequisites satisfaction
     - Agregar el comentario:
       ```js
       // Feature: habilitados, Property 4: Prerequisites satisfaction
@@ -93,7 +93,7 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
     - Para cualquier subconjunto `A` de IDs del catálogo, verificar que todo curso devuelto tenga todos sus prerrequisitos dentro de `A`.
     - _Validates: Requirement 1.2_
 
-  - [ ] 3.6 Escribir property test: Property 5 — Empty prerequisites
+  - [x] 3.6 Escribir property test: Property 5 — Empty prerequisites
     - Agregar el comentario:
       ```js
       // Feature: habilitados, Property 5: Empty prerequisites
@@ -101,8 +101,8 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
     - Para cualquier subconjunto `A`, verificar que todo curso con `prerequisites=[]` cuyo ID no esté en `A` aparezca en el resultado.
     - _Validates: Requirement 1.3_
 
-- [ ] 4. Implementar el Validator y el handler HTTP
-  - [ ] 4.1 Agregar el handler `POST /habilitados` a `src/routes/habilitados.js`
+- [x] 4. Implementar el Validator y el handler HTTP
+  - [x] 4.1 Agregar el handler `POST /habilitados` a `src/routes/habilitados.js`
     - Importar `repositorio` desde `../data/repositorio`.
     - Crear el router Express y definir `router.post('/', handler)`.
     - Implementar las validaciones en este orden exacto:
@@ -118,7 +118,7 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
     - Exportar el router mediante `module.exports = router`.
     - _Requirements: 1.1, 1.2, 1.3, 1.5, 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 3.3, 4.1, 4.2, 4.3, 4.4, 5.1, 5.2, 5.3, 6.1, 6.2_
 
-  - [ ] 4.2 Montar el router en `src/app.js`
+  - [x] 4.2 Montar el router en `src/app.js`
     - Localizar el comentario placeholder existente para montar routers.
     - Añadir:
       ```js
@@ -128,14 +128,14 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
     - Criterio: `src/app.js` carga sin errores y el endpoint responde a `POST /habilitados`.
     - _Requirements: 1.1_
 
-- [ ] 5. Checkpoint — verificar lógica e integración básica
+- [x] 5. Checkpoint — verificar lógica e integración básica
   - Ejecutar las pruebas existentes y las nuevas pruebas implementadas hasta este punto.
   - Confirmar que la lógica de elegibilidad y la integración básica funcionan antes de continuar.
   - Resolver cualquier fallo antes de avanzar.
   - No continuar si las pruebas no pasan.
 
-- [ ] 6. Completar los tests de ejemplo y casos límite con Supertest
-  - [ ] 6.1 Completar `tests/habilitados.test.js` con tests de ejemplo y casos límite
+- [x] 6. Completar los tests de ejemplo y casos límite con Supertest
+  - [x] 6.1 Completar `tests/habilitados.test.js` con tests de ejemplo y casos límite
     - Completar el archivo creado en la tarea 3.2; no crear un segundo archivo ni duplicar la suite de pruebas.
     - Importar `supertest` y `src/app.js`.
     - Importar `calcularHabilitados` desde `src/routes/habilitados` para los tests de lógica pura.
@@ -152,12 +152,12 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
       - Mock de `repositorio.listar()` que lanza una excepción → HTTP 500 con `{ "error": "error interno del servidor" }`.
     - _Requirements: 1.1, 1.3, 1.4, 2.3, 3.1, 3.2, 3.3, 4.1, 4.2, 4.3, 4.4, 5.1, 6.1, 6.2_
 
-  - [ ] 6.2 Verificar preservación de campos en la respuesta
+  - [x] 6.2 Verificar preservación de campos en la respuesta
     - En el mismo archivo de tests, agregar una prueba que compruebe que, para cada curso devuelto por `aprobados=["1INF25","1INF27","1INF49"]`, los campos `id`, `name`, `credits`, `cycle`, `type` y `prerequisites` coinciden exactamente con los del catálogo obtenido mediante `repositorio.listar()`.
     - _Requirements: 2.2_
 
-- [ ] 7. Escribir property tests de seguridad HTTP con Supertest y fast-check
-  - [ ] 7.1 Escribir property test: Property 6 — Size limit enforcement
+- [x] 7. Escribir property tests de seguridad HTTP con Supertest y fast-check
+  - [x] 7.1 Escribir property test: Property 6 — Size limit enforcement
     - En el bloque `describe('PBT – HTTP')` de `tests/habilitados.test.js`, agregar:
       ```js
       // Feature: habilitados, Property 6: Size limit enforcement
@@ -167,7 +167,7 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
     - Comprobar que el rechazo por tamaño ocurre antes de validar el formato individual de los códigos.
     - _Validates: Requirements 5.1, 5.3_
 
-  - [ ] 7.2 Escribir property test: Property 7 — Code format enforcement
+  - [x] 7.2 Escribir property test: Property 7 — Code format enforcement
     - Agregar:
       ```js
       // Feature: habilitados, Property 7: Code format enforcement
@@ -176,14 +176,14 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
     - Verificar HTTP 400 y que el body no contiene el string inválido recibido.
     - _Validates: Requirements 4.1, 4.2_
 
-- [ ] 8. Checkpoint — cobertura y tests completos
+- [x] 8. Checkpoint — cobertura y tests completos
   - Ejecutar `npm test -- --coverage`.
   - Confirmar que todas las pruebas de ejemplo y las siete propiedades pasan.
   - Confirmar que la cobertura global de líneas es al menos 80 % en todos los archivos JavaScript bajo `src/`.
   - Resolver cualquier fallo antes de continuar.
 
-- [ ] 9. Configurar gates de seguridad en CI
-  - [ ] 9.1 Agregar SCA gate a `.github/workflows/ci.yml`
+- [x] 9. Configurar gates de seguridad en CI
+  - [x] 9.1 Agregar SCA gate a `.github/workflows/ci.yml`
     - En el job existente, después del paso `npm ci`, añadir:
       ```yaml
       - name: Software Composition Analysis
@@ -192,7 +192,7 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
     - Criterio: el pipeline falla si hay dependencias con severidad High o Critical.
     - _Requirements: Gate SCA_
 
-  - [ ] 9.2 Agregar Gitleaks secret detection a `.github/workflows/ci.yml`
+  - [x] 9.2 Agregar Gitleaks secret detection a `.github/workflows/ci.yml`
     - Añadir un paso de Gitleaks usando la acción `gitleaks/gitleaks-action@v2` (o una alternativa equivalente compatible con el workflow existente):
       ```yaml
       - name: Secret Detection
@@ -203,7 +203,7 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
     - Criterio: el pipeline falla si se detecta algún secreto en el repositorio.
     - _Requirements: Gate Secret Detection_
 
-  - [ ] 9.3 Habilitar cobertura en el comando de tests de CI
+  - [x] 9.3 Habilitar cobertura en el comando de tests de CI
     - Localizar el paso que ejecuta `npm test` en `.github/workflows/ci.yml`.
     - Reemplazarlo por:
       ```yaml
@@ -213,7 +213,7 @@ Las siete pruebas basadas en propiedades (Properties 1–7) son obligatorias. No
     - Gracias al `coverageThreshold` configurado en la tarea 2.1, Jest debe fallar con código distinto de 0 si la cobertura es inferior al 80 %.
     - _Requirements: 7.1, Gate Test Coverage_
 
-- [ ] 10. Checkpoint final — pipeline completo
+- [x] 10. Checkpoint final — pipeline completo
   - Ejecutar el workflow de GitHub Actions.
   - Confirmar que los tests, el umbral de cobertura, SCA y Secret Detection terminan correctamente.
   - Revisar que los tres gates estén activos y que un fallo en cualquiera de ellos haga fallar el workflow.
